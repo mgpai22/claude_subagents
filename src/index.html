@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Subagents Demo</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <h1>Claude <span>Subagents</span> Demo</h1>
+      <div id="theme-toggle">
+        <button class="btn btn--ghost" data-theme-btn aria-label="Toggle theme" aria-pressed="false">
+          ☀︎
+        </button>
+        <span data-theme-label>Light</span>
+        <span data-theme-toggles></span>
+      </div>
+    </header>
+
+    <!-- Counter card -->
+    <section class="card" aria-label="Counter">
+      <p class="card-title">Counter — uses formatNumber + clamp from utils.js</p>
+      <div id="counter" tabindex="0" aria-label="Counter widget. Use arrow keys to change value.">
+        <div class="counter-display" data-counter-display>0</div>
+        <div class="counter-controls">
+          <button class="btn btn--icon" data-counter-dec aria-label="Decrease">−</button>
+          <button class="btn btn--ghost" data-counter-reset aria-label="Reset">Reset</button>
+          <button class="btn btn--icon btn--primary" data-counter-inc aria-label="Increase">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subagents info card -->
+    <section class="card">
+      <p class="card-title">Custom subagents in this repo</p>
+      <ul class="agents-list">
+        <li>
+          <span class="agent-tag agent-tag--explorer">dependency-tracer</span>
+          Traces which components import/call a function from <code>utils.js</code> — returns only matched locations.
+        </li>
+        <li>
+          <span class="agent-tag agent-tag--reviewer">ui-auditor</span>
+          Checks <code>index.html</code> + <code>main.css</code> for a11y issues — runs in isolation, returns findings.
+        </li>
+        <li>
+          <span class="agent-tag agent-tag--refactor">style-sync</span>
+          Verifies every CSS token in <code>:root</code> has a <code>body.dark</code> override — no tool calls in your context.
+        </li>
+      </ul>
+    </section>
+
+    <!-- How to demo card -->
+    <section class="card">
+      <p class="card-title">Try the demo scenarios</p>
+      <div class="info">
+        <p><strong>1. Main agent (noisy)</strong> — ask directly:<br/>
+        <code>trace which components depend on formatNumber</code><br/>
+        Watch grep/glob/read pile up in your context.</p>
+
+        <br/>
+
+        <p><strong>2. Clean subagent</strong> — delegate to a custom agent:<br/>
+        <code>use the dependency-tracer to trace what depends on formatNumber</code><br/>
+        One clean result back, context stays clean.</p>
+
+        <br/>
+
+        <p><strong>3. Fork</strong> — run after setting the env var:<br/>
+        <code>export CLAUDE_CODE_FORK_SUBAGENT=1</code><br/>
+        The subagent inherits parent context at fork time. Use <code>/fork</code> on demand.</p>
+      </div>
+    </section>
+
+    <footer>
+      Repo for the article <em>Keep your Claude Code context clean with Subagents</em>
+    </footer>
+
+  </div>
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* ─── Reset & tokens ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #f5f5f4;
+  --surface:  #ffffff;
+  --border:   #e2e2e2;
+  --text:     #1a1a1a;
+  --text-muted: #6b7280;
+  --accent:   #4f46e5;
+  --accent-hover: #4338ca;
+  --danger:   #dc2626;
+  --radius:   0.75rem;
+  --shadow:   0 2px 12px rgba(0,0,0,.08);
+  --transition: 180ms ease;
+}
+
+body.dark {
+  --bg:       #111111;
+  --surface:  #1e1e1e;
+  --border:   #333333;
+  --text:     #f0f0f0;
+  --text-muted: #9ca3af;
+  --accent:   #818cf8;
+  --accent-hover: #a5b4fc;
+  --danger:   #f87171;
+  --shadow:   0 2px 12px rgba(0,0,0,.4);
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ─── Layout ─────────────────────────────────────────────────── */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+header h1 span {
+  color: var(--accent);
+}
+
+/* ─── Cards ──────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Counter ────────────────────────────────────────────────── */
+#counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.counter-display {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+  transition: color var(--transition);
+  min-width: 8ch;
+  text-align: center;
+}
+
+.counter-display.negative {
+  color: var(--danger);
+}
+
+.counter-controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+.btn--icon {
+  padding: 0.5rem 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ─── Theme toggle ───────────────────────────────────────────── */
+#theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#theme-toggle [data-theme-label] {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+#theme-toggle [data-theme-toggles] {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* ─── Info box ───────────────────────────────────────────────── */
+.info {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.info strong { color: var(--text); }
+
+.info code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+
+/* ─── Agents legend ──────────────────────────────────────────── */
+.agents-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.agents-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.agent-tag {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.agent-tag--explorer  { background: #d1fae5; color: #065f46; }
+.agent-tag--reviewer  { background: #dbeafe; color: #1e40af; }
+.agent-tag--refactor  { background: #fef3c7; color: #92400e; }
+
+body.dark .agent-tag--explorer  { background: #064e3b; color: #6ee7b7; }
+body.dark .agent-tag--reviewer  { background: #1e3a5f; color: #93c5fd; }
+body.dark .agent-tag--refactor  { background: #451a03; color: #fcd34d; }
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
